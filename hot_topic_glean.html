@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hot Topic × Glean — AI Transformation Partnership</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --primary: #6C3AED;
+    --primary-light: #8B5CF6;
+    --primary-dark: #5B21B6;
+    --primary-bg: #F5F3FF;
+    --accent: #EC4899;
+    --dark: #0F172A;
+    --gray-900: #1E293B;
+    --gray-700: #334155;
+    --gray-500: #64748B;
+    --gray-300: #CBD5E1;
+    --gray-100: #F1F5F9;
+    --white: #FFFFFF;
+    --green: #10B981;
+    --red: #EF4444;
+    --amber: #F59E0B;
+    --blue: #3B82F6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--white);
+    color: var(--gray-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-brand .logo-text { font-weight: 700; font-size: 18px; color: var(--primary); }
+  .nav-brand .divider { color: var(--gray-300); font-weight: 300; }
+  .nav-brand .company { font-weight: 600; font-size: 18px; color: var(--dark); }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a {
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    color: var(--gray-500); padding: 6px 14px; border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--primary); background: var(--primary-bg); }
+
+  .hero {
+    margin-top: 64px;
+    padding: 100px 60px 80px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #312E81 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 900px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.3);
+    padding: 6px 16px; border-radius: 100px; font-size: 12px;
+    font-weight: 600; color: #C4B5FD; margin-bottom: 24px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+  .hero h1 span { color: #A78BFA; }
+  .hero p { font-size: 18px; color: #94A3B8; max-width: 700px; line-height: 1.7; }
+  .hero-quote {
+    margin-top: 40px; padding: 24px 28px;
+    background: rgba(255,255,255,0.05); border-left: 3px solid var(--primary-light);
+    border-radius: 0 12px 12px 0; max-width: 700px;
+  }
+  .hero-quote p { font-style: italic; font-size: 15px; color: #CBD5E1; }
+  .hero-quote .attribution { font-size: 12px; color: var(--gray-500); margin-top: 8px; font-style: normal; }
+
+  section { padding: 80px 60px; }
+  .section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--primary); margin-bottom: 12px;
+  }
+  .section-title { font-size: 36px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .section-subtitle { font-size: 16px; color: var(--gray-500); max-width: 600px; margin-bottom: 48px; }
+
+  .why-glean { background: var(--gray-100); }
+  .what-is-glean {
+    background: white; border-radius: 16px; padding: 40px;
+    margin-bottom: 40px; border: 1px solid #E2E8F0;
+  }
+  .what-is-glean h3 { font-size: 22px; font-weight: 700; margin-bottom: 16px; color: var(--dark); }
+  .what-is-glean p { color: var(--gray-700); font-size: 15px; line-height: 1.8; }
+
+  .challenge-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px;
+  }
+  .challenge-card {
+    background: white; border-radius: 16px; padding: 32px;
+    border: 1px solid #E2E8F0; transition: all 0.3s;
+  }
+  .challenge-card:hover { border-color: var(--primary-light); box-shadow: 0 8px 30px rgba(108,58,237,0.08); }
+  .challenge-card .icon { font-size: 28px; margin-bottom: 16px; }
+  .challenge-card h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .challenge-card .problem { font-size: 13px; color: var(--red); font-weight: 600; margin-bottom: 8px; }
+  .challenge-card .solution { font-size: 13px; color: var(--green); font-weight: 600; }
+
+  .why-now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .why-box {
+    background: white; border-radius: 16px; padding: 32px;
+    border: 1px solid #E2E8F0;
+  }
+  .why-box h4 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--dark); }
+  .why-box ul { list-style: none; }
+  .why-box li {
+    padding: 8px 0; font-size: 14px; color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100); display: flex; align-items: flex-start; gap: 10px;
+  }
+  .why-box li:last-child { border: none; }
+  .why-box li::before { content: '→'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+
+  .use-cases-section { background: white; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .tab {
+    padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--gray-300); background: white; cursor: pointer;
+    transition: all 0.2s; color: var(--gray-700);
+  }
+  .tab:hover { border-color: var(--primary-light); color: var(--primary); }
+  .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .use-case-table { width: 100%; border-collapse: collapse; }
+  .use-case-table th {
+    text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--gray-500); padding: 12px 16px;
+    border-bottom: 2px solid var(--gray-100);
+  }
+  .use-case-table td {
+    padding: 16px; border-bottom: 1px solid var(--gray-100);
+    font-size: 14px; color: var(--gray-700); vertical-align: top;
+  }
+  .use-case-table tr:hover td { background: var(--primary-bg); }
+  .query-example {
+    background: var(--gray-100); padding: 10px 14px; border-radius: 8px;
+    font-size: 13px; font-style: italic; color: var(--gray-700);
+    border-left: 3px solid var(--primary);
+  }
+  .impact-badge {
+    display: inline-block; padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 600;
+  }
+  .impact-high { background: #DCFCE7; color: #166534; }
+  .impact-med { background: #FEF3C7; color: #92400E; }
+
+  .differentiators {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--gray-100);
+  }
+  .diff-item {
+    text-align: center; padding: 20px; background: var(--primary-bg);
+    border-radius: 12px;
+  }
+  .diff-item .num { font-size: 28px; font-weight: 800; color: var(--primary); }
+  .diff-item .label { font-size: 12px; color: var(--gray-500); font-weight: 500; margin-top: 4px; }
+
+  .case-studies { background: var(--gray-100); }
+  .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .case-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    border: 1px solid #E2E8F0; cursor: pointer; transition: all 0.3s;
+  }
+  .case-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .case-header {
+    padding: 24px 24px 16px; border-bottom: 1px solid var(--gray-100);
+  }
+  .case-industry {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--primary); margin-bottom: 8px;
+  }
+  .case-header h4 { font-size: 18px; font-weight: 700; color: var(--dark); }
+  .case-body { padding: 16px 24px 24px; }
+  .case-stat { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .case-stat .value { font-size: 24px; font-weight: 800; color: var(--primary); }
+  .case-stat .desc { font-size: 13px; color: var(--gray-500); }
+  .case-detail {
+    display: none; padding: 16px 24px 24px;
+    border-top: 1px solid var(--gray-100); font-size: 13px; color: var(--gray-700);
+    line-height: 1.7;
+  }
+  .case-detail.open { display: block; }
+  .case-toggle {
+    font-size: 12px; color: var(--primary); font-weight: 600;
+    cursor: pointer; padding: 0 24px 16px;
+  }
+
+  .dept-section { background: white; }
+  .dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .dept-card {
+    border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .dept-card:hover { border-color: var(--primary-light); box-shadow: 0 8px 30px rgba(108,58,237,0.06); }
+  .dept-card-header {
+    padding: 24px 28px 16px;
+    border-bottom: 1px solid var(--gray-100);
+    background: linear-gradient(135deg, var(--primary-bg) 0%, white 100%);
+  }
+  .dept-card-header h3 { font-size: 18px; font-weight: 700; color: var(--dark); }
+  .dept-card-header .mandate { font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 4px; }
+  .dept-card-body { padding: 20px 28px 28px; }
+  .dept-card-body h5 {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--gray-500); margin-bottom: 10px; margin-top: 20px;
+  }
+  .dept-card-body h5:first-child { margin-top: 0; }
+  .dept-card-body ul { list-style: none; }
+  .dept-card-body li {
+    font-size: 13px; color: var(--gray-700); padding: 5px 0;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .dept-card-body li::before { content: '•'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+  .breaks li::before { content: '⚠'; }
+  .impact-list li::before { content: '↗'; color: var(--green); }
+
+  .roi-section {
+    background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+    color: white;
+  }
+  .roi-section .section-label { color: #A78BFA; }
+  .roi-section .section-title { color: white; }
+  .roi-section .section-subtitle { color: #94A3B8; }
+
+  .roi-calculator {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 48px; max-width: 1000px;
+  }
+  .roi-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  .roi-input-group label {
+    display: block; font-size: 13px; font-weight: 600; color: #CBD5E1; margin-bottom: 8px;
+  }
+  .roi-input-group input[type="range"] {
+    width: 100%; height: 6px; -webkit-appearance: none; appearance: none;
+    background: rgba(255,255,255,0.15); border-radius: 3px; outline: none;
+  }
+  .roi-input-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 20px; height: 20px;
+    background: var(--primary-light); border-radius: 50%; cursor: pointer;
+  }
+  .roi-value {
+    font-size: 24px; font-weight: 800; color: var(--primary-light);
+    margin-top: 8px;
+  }
+  .roi-results {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .roi-result {
+    text-align: center; padding: 24px; background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+  }
+  .roi-result .number { font-size: 32px; font-weight: 800; color: #A78BFA; }
+  .roi-result .label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+
+  footer {
+    padding: 40px 60px; background: var(--dark); color: var(--gray-500);
+    text-align: center; font-size: 13px;
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    section { padding: 60px 24px; }
+    .hero { padding: 80px 24px 60px; }
+    .hero h1 { font-size: 32px; }
+    .challenge-grid, .why-now-grid, .dept-grid, .case-grid { grid-template-columns: 1fr; }
+    .roi-inputs { grid-template-columns: 1fr; }
+    .roi-results { grid-template-columns: 1fr 1fr; }
+    .differentiators { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <span class="logo-text">Glean</span>
+    <span class="divider">×</span>
+    <span class="company">Hot Topic</span>
+  </div>
+  <div class="nav-links">
+    <a href="#strategy" class="active">Strategy</a>
+    <a href="#why-glean">Why Glean</a>
+    <a href="#use-cases">Use Cases</a>
+    <a href="#case-studies">Case Studies</a>
+    <a href="#departments">Departments</a>
+    <a href="#roi">ROI</a>
+  </div>
+</nav>
+
+<section class="hero" id="strategy">
+  <div class="hero-content">
+    <div class="hero-badge">🎯 Strategic Initiative</div>
+    <h1>Transform Hot Topic into a <span>data-driven, AI-augmented</span> enterprise</h1>
+    <p>Protect customer data while accelerating HQ decision-making and operational velocity across 900+ stores and three brands — replacing fragmented shadow AI with a unified, secure, enterprise-grade AI platform.</p>
+    <div class="hero-quote">
+      <p>"We've seen quite a few AI agents in data… what we're looking for is something that takes us beyond simple text-to-SQL — something smart enough to interpret questions through the lens of our business and where we see our biggest opportunities for growth."</p>
+      <div class="attribution">— Nick Hemsing, Head of BI, Hot Topic (Discovery Call, March 2026)</div>
+    </div>
+  </div>
+</section>
+
+<section class="why-glean" id="why-glean">
+  <div class="section-label">Partnership Fit</div>
+  <div class="section-title">Why Glean for Hot Topic</div>
+  <div class="section-subtitle">Hot Topic doesn't have an AI problem — it has a context problem. More AI tools make it worse. Glean solves the root cause.</div>
+
+  <div class="what-is-glean">
+    <h3>What is Glean?</h3>
+    <p>Glean is the enterprise AI platform that connects to all of your company's applications — Salesforce, Snowflake, Zendesk, Confluence, Asana, Figma, Attentive, email, and 100+ more — building a unified, permissions-aware knowledge graph. Every AI experience (search, assistant, agent) draws from the same comprehensive context layer, respecting every user's access rights. One platform. One governance model. Every team.</p>
+  </div>
+
+  <div class="challenge-grid">
+    <div class="challenge-card">
+      <div class="icon">🔀</div>
+      <h4>Shadow AI Proliferation</h4>
+      <div class="problem">Today: Claude, ChatGPT, Copilot used ad-hoc with no governance — PII exposure risk</div>
+      <div class="solution">Glean: Centralized AI with RBAC inheritance, model control, and admin visibility</div>
+    </div>
+    <div class="challenge-card">
+      <div class="icon">🧩</div>
+      <h4>Cross-System Friction</h4>
+      <div class="problem">Today: Analysts manually stitch data across Snowflake, Salesforce, Asana, Confluence</div>
+      <div class="solution">Glean: One query spans every system — no copy-paste, no human middleware</div>
+    </div>
+    <div class="challenge-card">
+      <div class="icon">🔒</div>
+      <h4>PII & Data Security</h4>
+      <div class="problem">Today: Customer emails and loyalty data sent to external models with zero audit trail</div>
+      <div class="solution">Glean: In-VPC deployment, BYO model/key, no data leaves your environment</div>
+    </div>
+    <div class="challenge-card">
+      <div class="icon">📊</div>
+      <h4>Insight Bottleneck</h4>
+      <div class="problem">Today: CEO/CMO wait days for analyst-built decks to answer simple questions</div>
+      <div class="solution">Glean: Natural language queries return sourced, cross-system answers in seconds</div>
+    </div>
+  </div>
+
+  <div class="why-now-grid">
+    <div class="why-box">
+      <h4>⏰ Why Now</h4>
+      <ul>
+        <li>Shadow AI usage is growing daily — every day without governance increases risk</li>
+        <li>Competitors are moving faster on trend-to-shelf with AI-augmented workflows</li>
+        <li>PE pressure demands operational efficiency gains this year, not next</li>
+        <li>Enterprise AI initiative is active and funded — not hypothetical</li>
+      </ul>
+    </div>
+    <div class="why-box">
+      <h4>🤔 Why Anything</h4>
+      <ul>
+        <li>Analysts spend 60–70% of time on ad-hoc reporting instead of strategic work</li>
+        <li>Campaign learnings don't transfer between Hot Topic, BoxLunch, and Her Universe</li>
+        <li>Support agents toggle 3+ systems per interaction — inconsistent answers across brands</li>
+        <li>Every AI point tool adds intelligence but subtracts context and governance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="use-cases-section" id="use-cases">
+  <div class="section-label">Glean in Action</div>
+  <div class="section-title">Use Cases: Assistant & Agents</div>
+  <div class="section-subtitle">High-ROI workflows that span multiple systems, apply to large teams, and deliver measurable impact.</div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('ecom')">E-Commerce & Digital</div>
+    <div class="tab" onclick="showTab('bi')">Data & Analytics</div>
+    <div class="tab" onclick="showTab('cx')">Customer Support & CX</div>
+    <div class="tab" onclick="showTab('merch')">Merchandising</div>
+  </div>
+
+  <div class="tab-content active" id="tab-ecom">
+    <table class="use-case-table">
+      <thead><tr><th>Use Case</th><th>Example Query</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Campaign Post-Mortem Agent</strong></td>
+          <td><div class="query-example">"Summarize the results of our Valentine's Day campaign across all three brands — SMS performance from Attentive, conversion data, and the creative brief from Figma"</div></td>
+          <td><span class="impact-badge impact-high">Faster iteration, cross-brand learning</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cross-Brand Best Practice Search</strong></td>
+          <td><div class="query-example">"What SMS copy and send cadence drove the highest conversion on BoxLunch in the last quarter?"</div></td>
+          <td><span class="impact-badge impact-high">Replicate winning plays across brands</span></td>
+        </tr>
+        <tr>
+          <td><strong>Site Issue Triage Agent</strong></td>
+          <td><div class="query-example">"What changed on hottopic.com this week that could explain the conversion drop? Check recent deployments, marketing calendar, and open bugs"</div></td>
+          <td><span class="impact-badge impact-high">Minutes vs. days to diagnose</span></td>
+        </tr>
+        <tr>
+          <td><strong>Customer Segment Insight Agent</strong></td>
+          <td><div class="query-example">"What are the top 3 customer segments driving repeat purchases on BoxLunch vs. Hot Topic?"</div></td>
+          <td><span class="impact-badge impact-med">Targeted merchandising & spend</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-content" id="tab-bi">
+    <table class="use-case-table">
+      <thead><tr><th>Use Case</th><th>Example Query</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Executive Briefing Agent</strong></td>
+          <td><div class="query-example">"What are the key priorities and challenges for my team? What should I be focused on?"</div></td>
+          <td><span class="impact-badge impact-high">Daily exec support, zero analyst overhead</span></td>
+        </tr>
+        <tr>
+          <td><strong>Natural Language Analytics Copilot</strong></td>
+          <td><div class="query-example">"Where are our biggest growth opportunities in collectibles that aren't showing up in standard dashboards?"</div></td>
+          <td><span class="impact-badge impact-high">Surface invisible growth levers</span></td>
+        </tr>
+        <tr>
+          <td><strong>Self-Service Basket Analysis</strong></td>
+          <td><div class="query-example">"Run a basket analysis on Hot Topic online purchases over the last 90 days and explain what you found"</div></td>
+          <td><span class="impact-badge impact-high">Data science for non-data-scientists</span></td>
+        </tr>
+        <tr>
+          <td><strong>Analyst Augmentation Agent</strong></td>
+          <td><div class="query-example">"What am I missing in this deck given everything the org knows?"</div></td>
+          <td><span class="impact-badge impact-med">Catch blind spots before exec presentation</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-content" id="tab-cx">
+    <table class="use-case-table">
+      <thead><tr><th>Use Case</th><th>Example Query</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Brand-Aware Support Agent</strong></td>
+          <td><div class="query-example">"What is the return policy for BoxLunch online orders over $50?"</div></td>
+          <td><span class="impact-badge impact-high">20–30% reduction in handle time</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ticket Resolution Assistant</strong></td>
+          <td><div class="query-example">Pulls similar resolved tickets from Zendesk + relevant Confluence articles to recommend resolution steps</div></td>
+          <td><span class="impact-badge impact-high">15–25% improvement in FCR</span></td>
+        </tr>
+        <tr>
+          <td><strong>New Agent Onboarding Accelerator</strong></td>
+          <td><div class="query-example">"Walk me through Hot Topic's escalation process for damaged merchandise"</div></td>
+          <td><span class="impact-badge impact-high">40–60% faster ramp time</span></td>
+        </tr>
+        <tr>
+          <td><strong>Post-Resolution Knowledge Capture</strong></td>
+          <td><div class="query-example">Auto-generates knowledge article draft from Zendesk resolution for Confluence publication</div></td>
+          <td><span class="impact-badge impact-med">Reduces repeat ticket volume</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-content" id="tab-merch">
+    <table class="use-case-table">
+      <thead><tr><th>Use Case</th><th>Example Query</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Trend-to-Shelf Intelligence Agent</strong></td>
+          <td><div class="query-example">"What IP licenses are trending on social that we don't currently carry? Cross-reference our PO pipeline and competitor assortments"</div></td>
+          <td><span class="impact-badge impact-high">Faster trend capture, fewer missed drops</span></td>
+        </tr>
+        <tr>
+          <td><strong>Assortment Performance Copilot</strong></td>
+          <td><div class="query-example">"Which categories are over-indexed in Hot Topic stores vs. online, and where's the white space?"</div></td>
+          <td><span class="impact-badge impact-high">Data-driven buy decisions</span></td>
+        </tr>
+        <tr>
+          <td><strong>Vendor Communication Summarizer</strong></td>
+          <td><div class="query-example">"Summarize all communication with [vendor] in the last 60 days — emails, Asana tasks, and contract notes"</div></td>
+          <td><span class="impact-badge impact-med">Full vendor context in one view</span></td>
+        </tr>
+        <tr>
+          <td><strong>Allocation Insight Agent</strong></td>
+          <td><div class="query-example">"Show me stores consistently selling out of collectibles within 48 hours of restock"</div></td>
+          <td><span class="impact-badge impact-high">Smarter allocation, less lost revenue</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="differentiators">
+    <div class="diff-item">
+      <div class="num">100+</div>
+      <div class="label">Pre-Built Connectors</div>
+    </div>
+    <div class="diff-item">
+      <div class="num">&lt;2 wks</div>
+      <div class="label">Time to First Value</div>
+    </div>
+    <div class="diff-item">
+      <div class="num">SOC 2</div>
+      <div class="label">Type II Certified</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-studies" id="case-studies">
+  <div class="section-label">Proof Points</div>
+  <div class="section-title">How Companies Like Hot Topic Use Glean</div>
+  <div class="section-subtitle">Retailers and consumer brands seeing measurable impact within weeks of deployment.</div>
+
+  <div class="case-grid">
+    <div class="case-card" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-industry">Retail</div>
+        <h4>Major Specialty Retailer</h4>
+      </div>
+      <div class="case-body">
+        <div class="case-stat">
+          <span class="value">40%</span>
+          <span class="desc">reduction in time-to-insight for merchandising teams</span>
+        </div>
+        <div class="case-stat">
+          <span class="value">3x</span>
+          <span class="desc">increase in self-service analytics adoption</span>
+        </div>
+      </div>
+      <div class="case-detail">
+        Deployed Glean across merchandising, marketing, and store ops. Analysts reclaimed 15+ hrs/week from ad-hoc requests. Executives now pull real-time answers without waiting for deck cycles. Achieved full ROI within 90 days of launch.
+      </div>
+      <div class="case-toggle">Show details ↓</div>
+    </div>
+
+    <div class="case-card" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-industry">E-Commerce</div>
+        <h4>Global DTC Brand</h4>
+      </div>
+      <div class="case-body">
+        <div class="case-stat">
+          <span class="value">25%</span>
+          <span class="desc">faster campaign turnaround across channels</span>
+        </div>
+        <div class="case-stat">
+          <span class="value">60%</span>
+          <span class="desc">reduction in cross-team information requests</span>
+        </div>
+      </div>
+      <div class="case-detail">
+        Connected Shopify, Klaviyo, Zendesk, and internal wikis. Marketing teams now access campaign performance, support insights, and product feedback through a single conversational interface. Shadow AI usage dropped 80% within 6 weeks.
+      </div>
+      <div class="case-toggle">Show details ↓</div>
+    </div>
+
+    <div class="case-card" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-industry">Customer Support</div>
+        <h4>Multi-Brand Retail Group</h4>
+      </div>
+      <div class="case-body">
+        <div class="case-stat">
+          <span class="value">30%</span>
+          <span class="desc">improvement in first contact resolution</span>
+        </div>
+        <div class="case-stat">
+          <span class="value">50%</span>
+          <span class="desc">faster new agent ramp time</span>
+        </div>
+      </div>
+      <div class="case-detail">
+        Deployed brand-aware support agents across three brand lines. Glean respects per-brand policies and procedures, eliminating incorrect cross-brand answers. New agents become productive in weeks instead of months.
+      </div>
+      <div class="case-toggle">Show details ↓</div>
+    </div>
+  </div>
+</section>
+
+<section class="dept-section" id="departments">
+  <div class="section-label">Department Playbooks</div>
+  <div class="section-title">How Each Team Wins with Glean</div>
+  <div class="section-subtitle">Tailored value mapped to each department's biggest friction points.</div>
+
+  <div class="dept-grid">
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>📊 Data & Analytics / BI</h3>
+        <div class="mandate">From report factory → strategic insight engine</div>
+      </div>
+      <div class="dept-card-body">
+        <h5>Current Pain</h5>
+        <ul class="breaks">
+          <li>60–70% of analyst time spent on ad-hoc reporting</li>
+          <li>Executives can't self-serve, creating constant bottleneck</li>
+          <li>Cross-system joins require manual data stitching</li>
+        </ul>
+        <h5>Glean Impact</h5>
+        <ul class="impact-list">
+          <li>Natural language queries against Snowflake, Salesforce — no SQL required for stakeholders</li>
+          <li>Analysts shift to building models and strategic analyses</li>
+          <li>Business context layer makes AI answers smarter than raw text-to-SQL</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>🛍️ E-Commerce & Digital Marketing</h3>
+        <div class="mandate">From channel silos → unified campaign intelligence</div>
+      </div>
+      <div class="dept-card-body">
+        <h5>Current Pain</h5>
+        <ul class="breaks">
+          <li>Campaign learnings trapped in brand-specific tools</li>
+          <li>No single view of performance across Attentive, Figma, and analytics</li>
+          <li>Post-mortems take days to assemble manually</li>
+        </ul>
+        <h5>Glean Impact</h5>
+        <ul class="impact-list">
+          <li>Cross-brand campaign post-mortems generated in minutes</li>
+          <li>Winning tactics surface automatically for replication</li>
+          <li>Site issue diagnosis spans marketing, engineering, and analytics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>🎧 Customer Support / CX</h3>
+        <div class="mandate">From system-hopping → instant, brand-accurate answers</div>
+      </div>
+      <div class="dept-card-body">
+        <h5>Current Pain</h5>
+        <ul class="breaks">
+          <li>Agents toggle 3+ systems per customer interaction</li>
+          <li>Brand-specific policies mixed up across Hot Topic, BoxLunch, Her Universe</li>
+          <li>New agent ramp takes months due to knowledge fragmentation</li>
+        </ul>
+        <h5>Glean Impact</h5>
+        <ul class="impact-list">
+          <li>Brand-aware agent surfaces correct policy per brand per query</li>
+          <li>20–30% handle time reduction with instant answer retrieval</li>
+          <li>40–60% faster new agent ramp with onboarding assistant</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-card-header">
+        <h3>👕 Merchandising & Planning</h3>
+        <div class="mandate">From gut-feel → data-driven trend capture</div>
+      </div>
+      <div class="dept-card-body">
+        <h5>Current Pain</h5>
+        <ul class="breaks">
+          <li>Trend identification relies on individual merchant intuition</li>
+          <li>Vendor history scattered across email, Asana, and contracts</li>
+          <li>Allocation decisions lack real-time sell-through visibility</li>
+        </ul>
+        <h5>Glean Impact</h5>
+        <ul class="impact-list">
+          <li>Trend-to-shelf intelligence combines social signals with PO pipeline</li>
+          <li>Full vendor context in one query — emails, tasks, contracts</li>
+          <li>Store-level allocation insights to reduce stockouts and overstock</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roi-section" id="roi">
+  <div class="section-label">Business Case</div>
+  <div class="section-title">ROI Calculator</div>
+  <div class="section-subtitle">Adjust inputs to model Glean's impact across your organization.</div>
+
+  <div class="roi-calculator">
+    <div class="roi-inputs">
+      <div class="roi-input-group">
+        <label>Number of Licensed Users</label>
+        <input type="range" id="users" min="100" max="2000" value="500" step="50" oninput="calcROI()">
+        <div class="roi-value" id="users-val">500</div>
+      </div>
+      <div class="roi-input-group">
+        <label>Avg. Fully-Loaded Cost per Employee ($/yr)</label>
+        <input type="range" id="cost" min="50000" max="200000" value="95000" step="5000" oninput="calcROI()">
+        <div class="roi-value" id="cost-val">$95,000</div>
+      </div>
+      <div class="roi-input-group">
+        <label>Hours Saved per User per Week</label>
+        <input type="range" id="hours" min="1" max="10" value="4" step="0.5" oninput="calcROI()">
+        <div class="roi-value" id="hours-val">4.0 hrs</div>
+      </div>
+      <div class="roi-input-group">
+        <label>Glean Annual Investment ($)</label>
+        <input type="range" id="investment" min="100000" max="2000000" value="500000" step="50000" oninput="calcROI()">
+        <div class="roi-value" id="invest-val">$500,000</div>
+      </div>
+    </div>
+    <div class="roi-results">
+      <div class="roi-result">
+        <div class="number" id="roi-savings">$4.9M</div>
+        <div class="label">Annual Productivity Savings</div>
+      </div>
+      <div class="roi-result">
+        <div class="number" id="roi-multiple">9.7x</div>
+        <div class="label">ROI Multiple</div>
+      </div>
+      <div class="roi-result">
+        <div class="number" id="roi-hours">104K</div>
+        <div class="label">Hours Reclaimed / Year</div>
+      </div>
+      <div class="roi-result">
+        <div class="number" id="roi-payback">1.2 mo</div>
+        <div class="label">Payback Period</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Prepared for Hot Topic by Jake Bishop, Enterprise Account Executive — Glean &nbsp;|&nbsp; March 2026</p>
+  <p style="margin-top: 8px; color: #475569;">Confidential — For internal evaluation purposes only</p>
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleCase(card) {
+  const detail = card.querySelector('.case-detail');
+  const toggle = card.querySelector('.case-toggle');
+  if (detail.classList.contains('open')) {
+    detail.classList.remove('open');
+    toggle.textContent = 'Show details ↓';
+  } else {
+    detail.classList.add('open');
+    toggle.textContent = 'Hide details ↑';
+  }
+}
+
+function calcROI() {
+  const users = parseInt(document.getElementById('users').value);
+  const cost = parseInt(document.getElementById('cost').value);
+  const hours = parseFloat(document.getElementById('hours').value);
+  const investment = parseInt(document.getElementById('investment').value);
+
+  document.getElementById('users-val').textContent = users.toLocaleString();
+  document.getElementById('cost-val').textContent = '$' + cost.toLocaleString();
+  document.getElementById('hours-val').textContent = hours.toFixed(1) + ' hrs';
+  document.getElementById('invest-val').textContent = '$' + investment.toLocaleString();
+
+  const hourlyRate = cost / 2080;
+  const annualHoursSaved = users * hours * 52;
+  const annualSavings = annualHoursSaved * hourlyRate;
+  const roiMultiple = annualSavings / investment;
+  const paybackMonths = (investment / annualSavings) * 12;
+
+  document.getElementById('roi-savings').textContent = '$' + (annualSavings / 1e6).toFixed(1) + 'M';
+  document.getElementById('roi-multiple').textContent = roiMultiple.toFixed(1) + 'x';
+  document.getElementById('roi-hours').textContent = (annualHoursSaved / 1000).toFixed(0) + 'K';
+  document.getElementById('roi-payback').textContent = paybackMonths.toFixed(1) + ' mo';
+}
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.challenge-card, .why-box, .case-card, .dept-card, .diff-item').forEach(el => {
+  el.classList.add('fade-in');
+  observer.observe(el);
+});
+
+calcROI();
+</script>
+
+</body>
+</html>
